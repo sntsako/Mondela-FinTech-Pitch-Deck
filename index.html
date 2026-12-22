@@ -1,0 +1,1006 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mondela FinTech - Investment Pitch</title>
+
+<style>
+:root {
+    --navy: #071b3a;
+    --blue: #1268d5;
+    --diamond: #45b8ff;
+    --light: #eef6ff;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eaf0f7;
+    color: #172943;
+}
+
+.deck {
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.slide {
+    display: none;
+    min-height: 650px;
+    padding: 55px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px #071b3a20;
+    position: relative;
+    overflow: hidden;
+}
+
+.slide.active {
+    display: flex;
+    flex-direction: column;
+}
+
+.slide::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 8px;
+    width: 100%;
+    background: linear-gradient(
+        90deg,
+        var(--navy),
+        var(--blue),
+        var(--diamond)
+    );
+}
+
+.cover {
+    background: linear-gradient(
+        135deg,
+        #061632,
+        #0b3470,
+        #1268d5
+    );
+    color: white;
+    justify-content: center;
+}
+
+.brand {
+    color: var(--diamond);
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: 55px;
+    line-height: 1.1;
+    max-width: 850px;
+}
+
+h2 {
+    font-size: 38px;
+    color: var(--navy);
+    margin-top: 0;
+}
+
+.subtitle {
+    font-size: 22px;
+    color: #dcecff;
+    max-width: 750px;
+}
+
+.lead {
+    font-size: 19px;
+    color: #53667e;
+    line-height: 1.6;
+}
+
+.kicker {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.grid.two {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.card {
+    background: var(--light);
+    border: 1px solid #dce7f4;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.card h3 {
+    color: var(--navy);
+    margin-top: 0;
+}
+
+.card p,
+.card li {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #53657b;
+}
+
+.metric {
+    font-size: 38px;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+.callout {
+    margin-top: 20px;
+    padding: 18px;
+    background: #f3f9ff;
+    border-left: 4px solid var(--diamond);
+    border-radius: 8px;
+    line-height: 1.6;
+}
+
+.timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.month {
+    background: var(--light);
+    border-top: 5px solid var(--blue);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.month h3 {
+    color: var(--navy);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th {
+    background: var(--navy);
+    color: white;
+    text-align: left;
+    padding: 12px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #dce7f4;
+}
+
+td:last-child,
+th:last-child {
+    text-align: right;
+}
+
+.total {
+    font-weight: bold;
+    background: #e8f3ff;
+}
+
+.footer {
+    margin-top: auto;
+    padding-top: 25px;
+    color: #91a0b4;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.cover .footer {
+    color: #dcecff;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 20px auto;
+}
+
+button {
+    border: none;
+    padding: 12px 22px;
+    background: var(--blue);
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: var(--navy);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#progress {
+    height: 5px;
+    background: var(--diamond);
+    width: 0%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transition: width 0.3s;
+    z-index: 10;
+}
+
+@media(max-width: 750px) {
+    .slide {
+        padding: 25px;
+        min-height: 650px;
+    }
+
+    h1 {
+        font-size: 38px;
+    }
+
+    h2 {
+        font-size: 29px;
+    }
+
+    .grid,
+    .grid.two,
+    .timeline {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .slide,
+    .slide.active {
+        display: flex !important;
+        min-height: 100vh;
+        box-shadow: none;
+        page-break-after: always;
+    }
+
+    .controls,
+    #progress {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="progress"></div>
+
+<main class="deck">
+
+<!-- SLIDE 1: COVER -->
+<section class="slide cover active">
+
+    <div class="brand">MONDELA FINTECH</div>
+
+    <h1>
+        Making Digital Payments Work
+        for Informal Businesses
+    </h1>
+
+    <p class="subtitle">
+        Three-Month Operating Plan and
+        General Investment Proposal
+    </p>
+
+    <div class="callout">
+        Investment sought: R650,000
+    </div>
+
+    <p>
+        Prepared by: Ntsako Shiluvane - CEO<br>
+        Technology Lead: Mpho Rakgalakane - CTO
+    </p>
+
+    <p>
+        079 739 1526<br>
+        ntsakoshil@gmail.com
+    </p>
+
+    <div class="footer">
+        <span>INVESTMENT PRESENTATION</span>
+        <span>01 / 13</span>
+    </div>
+
+</section>
+
+
+<!-- SLIDE 2: INVESTMENT OVERVIEW -->
+<section class="slide">
+
+    <div class="kicker">01 - INVESTMENT OVERVIEW</div>
+
+    <h2>R650,000 Investment Requirement</h2>
+
+    <p class="lead">
+        Mondela is seeking investment to strengthen its
+        technology, prepare payment partnerships and
+        conduct a controlled three-month merchant pilot.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="metric">R650K</div>
+            <h3>Funding requirement</h3>
+            <p>Three-month operational budget.</p>
+        </div>
+
+        <div class="card">
+            <div class="metric">3 Months</div>
+            <h3>Implementation period</h3>
+            <p>Development, integration and pilot preparation.</p>
+        </div>
+
+        <div class="card">
+            <div class="metric">5 Agents</div>
+            <h3>Field operations</h3>
+            <p>Merchant onboarding and education.</p>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <span>MONDELA FINTECH</span>
+        <span>02 / 13</span>
+    </div>
+
+</section>
+
+
+<!-- SLIDE 3: PROBLEM -->
+<section class="slide">
+
+    <div class="kicker">02 - THE PROBLEM</div>
+
+    <h2>Challenges Facing Informal Traders</h2>
+
+    <div class="grid two">
+
+        <div class="card">
+            <h3>Cash dependency</h3>
+            <p>
+                Many informal traders still depend heavily
+                on cash transactions.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Customer expectations</h3>
+            <p>
+                Customers increasingly expect convenient
+                digital payment options.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Limited business records</h3>
+            <p>
+                Cash-based operations can make it difficult
+                to track and reconcile sales.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Access to technology</h3>
+            <p>
+                Some payment solutions may be too complex
+                or costly for smaller merchants.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <span>MONDELA FINTECH</span>
+        <span>03 / 13</span>
+    </div>
+
+</section>
+
+
+<!-- SLIDE 4: SOLUTION -->
+<section class="slide">
+
+    <div class="kicker">03 - OUR SOLUTION</div>
+
+    <h2>The Mondela Digital Payment Platform</h2>
+
+    <p class="lead">
+        A mobile-first platform designed to help informal
+        traders and small businesses accept digital payments
+        and manage transaction information.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Digital payments</h3>
+            <p>
+                Enable customer payments through supported
+                payment providers.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Merchant dashboard</h3>
+            <p>
+                View transaction activity and settlement
+                information.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Sales reporting</h3>
+            <p>
+                Access transaction history and downloadable
+                business reports.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="callout">
+        Customer funds will be handled through appropriately
+        approved payment partners and compliant arrangements.
+    </div>
+
+    <div class="footer">
+        <span>MONDELA FINTECH</span>
+        <span>04 / 13</span>
+    </div>
+
+</section>
+
+
+<!-- SLIDE 5: MARKET VALIDATION -->
+<section class="slide">
+
+    <div class="kicker">04 - MARKET VALIDATION</div>
+
+    <h2>Early Research Indicates Market Interest</h2>
+
+    <p class="lead">
+        Preliminary research involving 100 informal traders
+        in Limpopo indicates interest in digital payments.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="metric">74%</div>
+            <h3>Interested traders</h3>
+            <p>74 of 100 traders expressed interest.</p>
+        </div>
+
+        <div class="card">
+            <div class="metric">56</div>
+            <h3>Customer pressure</h3>
+            <p>Interested traders reporting customer demand.</p>
+        </div>
+
+        <div class="card">
+            <div class="metric">75.7%</div>
+            <h3>Of interested traders</h3>
+            <p>56 out of 74 interested traders.</p>
+        </div>
+
+    </div>
+
+    <div class="callout">
+        These are preliminary research findings, not
+        confirmed paying customers or transaction volumes.
+    </div>
+
+    <div class="footer">
+        <span>MONDELA FINTECH</span>
+        <span>05 / 13</span>
+    </div>
+
+</section>
+
+
+<!-- SLIDE 6: BUSINESS MODEL -->
+<section class="slide">
+
+    <div class="kicker">05 - BUSINESS MODEL</div>
+
+    <h2>Customers and Revenue Opportunities</h2>
+
+    <div class="grid two">
+
+        <div class="card">
+            <h3>Target merchants</h3>
+            <ul>
+                <li>Street vendors</li>
+                <li>Spaza shops</li>
+                <li>Market traders</li>
+                <li>Food businesses</li>
+                <li>Small retailers</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Revenue model</h3>
+            <ul>
+                <li>Transaction-based service fees</li>
+                <li>Merchant services</li>
+                <li>Business reporting solutions</li>
+                <li>Future value-added services</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="callout">
+        Pricing and revenue depend on payment-provider
+        agreements, partner costs, VAT and applicable regulation.
+    </div>
+
+    <div class="footer">
+        <span>MONDELA FINTECH</span>
+        <span>06 / 13</span>
+    </div>
+
+</section>
+
+
+<!-- SLIDE 7: MERCHANT ROLLOUT -->
+<section class="slide">
+
+    <div class="kicker">06 - MERCHANT ROLLOUT</div>
+
+    <h2>Field-Based Merchant Onboarding</h2>
+
+    <p class="lead">
+        Five agents will introduce the platform, assist
+        with registrations and support merchants.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="metric">5</div>
+            <h3>Agents</h3>
+            <p>Dedicated field team.</p>
+        </div>
+
+        <div class="card">
+            <div class="metric">14</div>
+            <h3>Daily target</h3>
+            <p>Illustrative onboarding target per agent.</p>
+        </div>
+
+        <div class="card">
+            <div class="metric">70</div>
+            <h3>Team capacity</h3>
+            <p>Potential daily onboarding capacity.</p>
+        </div>
+
+    </div>
+
+    <div class="callout">
+        Actual results will depend on verification,
+        merchant activation, training and retention.
+    </div>
+
+    <div class="footer">
+        <span>MONDELA FINTECH</span>
+        <span>07 / 13</span>
+    </div>
+
+</section>
+
+
+<!-- SLIDE 8: OPERATING MODEL -->
+<section class="slide">
+
+    <div class="kicker">07 - OPERATING MODEL</div>
+
+    <h2>Our Three-Month Team Structure</h2>
+
+    <div class="grid two">
+
+        <div class="card">
+            <h3>Management and operations</h3>
+            <ul>
+                <li>Chief Executive Officer</li>
+                <li>Chief Technology Officer</li>
+                <li>Administrator</li>
+                <li>Five field agents</li>
+                <li>Part-time accountant</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Specialist support</h3>
+            <ul>
+                <li>Compliance adviser</li>
+                <li>Software engineer</li>
+                <li>Quality assurance tester</li>
+                <li>Security specialist</li>
+                <li>Payment partners</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <span>MONDELA FINTECH</span>
+        <span>08 / 13</span>
+    </div>
+
+</section>
+
+
+<!-- SLIDE 9: ROADMAP -->
+<section class="slide">
+
+    <div class="kicker">08 - IMPLEMENTATION ROADMAP</div>
+
+    <h2>Three-Month Execution Plan</h2>
+
+    <div class="timeline">
+
+        <div class="month">
+            <h3>MONTH 1</h3>
+            <p>Preparation</p>
+            <ul>
+                <li>Product review</li>
+                <li>Compliance assessment</li>
+                <li>PSP requirements</li>
+                <li>Office setup</li>
+            </ul>
+        </div>
+
+        <div class="month">
+            <h3>MONTH 2</h3>
+            <p>Development</p>
+            <ul>
+                <li>Product improvements</li>
+                <li>Payment integration</li>
+                <li>Security testing</li>
+                <li>Agent training</li>
+            </ul>
+        </div>
+
+        <div class="month">
+            <h3>MONTH 3</h3>
+            <p>Controlled pilot</p>
+            <ul>
+                <li>Merchant onboarding</li>
+                <li>Transaction testing</li>
+                <li>Performance monitoring</li>
+                <li>Investor reporting</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="callout">
+        Live transactions depend on payment-provider
+        approval and applicable regulatory requirements.
+    </div>
+
+    <div class="footer">
+        <span>MONDELA FINTECH</span>
+        <span>09 / 13</span>
+    </div>
+
+</section>
+
+
+<!-- SLIDE 10: BUDGET -->
+<section class="slide">
+
+    <div class="kicker">09 - USE OF FUNDS</div>
+
+    <h2>R650,000 Operating Budget</h2>
+
+    <table>
+        <tr>
+            <th>Budget item</th>
+            <th>Amount</th>
+        </tr>
+
+        <tr>
+            <td>Product development and QA</td>
+            <td>R110,000</td>
+        </tr>
+
+        <tr>
+            <td>Compliance and legal</td>
+            <td>R55,000</td>
+        </tr>
+
+        <tr>
+            <td>PSP integration and security</td>
+            <td>R50,000</td>
+        </tr>
+
+        <tr>
+            <td>Staff and operations</td>
+            <td>R105,000</td>
+        </tr>
+
+        <tr>
+            <td>Two light vehicles</td>
+            <td>R160,000</td>
+        </tr>
+
+        <tr>
+            <td>Office and connectivity</td>
+            <td>R30,000</td>
+        </tr>
+
+        <tr>
+            <td>Fuel and vehicle maintenance</td>
+            <td>R35,000</td>
+        </tr>
+
+        <tr>
+            <td>Marketing and merchant rollout</td>
+            <td>R55,000</td>
+        </tr>
+
+        <tr>
+            <td>Contingency</td>
+            <td>R50,000</td>
+        </tr>
+
+        <tr class="total">
+            <td>TOTAL</td>
+            <td>R650,000</td>
+        </tr>
+    </table>
+
+    <div class="footer">
+        <span>MONDELA FINTECH</span>
+        <span>10 / 13</span>
+    </div>
+
+</section>
+
+
+<!-- SLIDE 11: GOVERNANCE -->
+<section class="slide">
+
+    <div class="kicker">10 - ACCOUNTABILITY</div>
+
+    <h2>Financial and Operational Controls</h2>
+
+    <div class="grid two">
+
+        <div class="card">
+            <h3>Financial controls</h3>
+            <ul>
+                <li>Approved spending budget</li>
+                <li>Supplier quotations</li>
+                <li>Payment authorisation</li>
+                <li>Monthly financial reports</li>
+                <li>Invoices and receipts</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Operational controls</h3>
+            <ul>
+                <li>Weekly progress reports</li>
+                <li>Merchant onboarding register</li>
+                <li>Project milestones</li>
+                <li>Testing documentation</li>
+                <li>Investor updates</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <span>MONDELA FINTECH</span>
+        <span>11 / 13</span>
+    </div>
+
+</section>
+
+
+<!-- SLIDE 12: EXPECTED OUTCOMES -->
+<section class="slide">
+
+    <div class="kicker">11 - EXPECTED OUTCOMES</div>
+
+    <h2>What the Investment Will Support</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Product readiness</h3>
+            <p>Improved prototype and documented testing.</p>
+        </div>
+
+        <div class="card">
+            <h3>Partner readiness</h3>
+            <p>Progressed PSP integration and compliance requirements.</p>
+        </div>
+
+        <div class="card">
+            <h3>Operational readiness</h3>
+            <p>Trained field team and tested merchant onboarding process.</p>
+        </div>
+
+    </div>
+
+    <div class="callout">
+        Performance indicators will include verified merchants,
+        activated merchants, transaction value, repeat usage,
+        payment success rate and merchant retention.
+    </div>
+
+    <div class="footer">
+        <span>MONDELA FINTECH</span>
+        <span>12 / 13</span>
+    </div>
+
+</section>
+
+
+<!-- SLIDE 13: CLOSING -->
+<section class="slide cover">
+
+    <div class="brand">MONDELA FINTECH</div>
+
+    <h1>Partner With Us</h1>
+
+    <p class="subtitle">
+        Building an inclusive digital payment experience
+        for informal traders and small businesses.
+    </p>
+
+    <div class="callout">
+        Investment sought: R650,000<br><br>
+
+        Ntsako Shiluvane - CEO<br>
+        079 739 1526<br>
+        ntsakoshil@gmail.com<br>
+        www.mondela.co.za
+    </div>
+
+    <div class="footer">
+        <span>THANK YOU</span>
+        <span>13 / 13</span>
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- PRESENTATION CONTROLS -->
+<div class="controls">
+
+    <button id="previous" onclick="changeSlide(-1)">
+        ← Previous
+    </button>
+
+    <span id="counter">1 / 13</span>
+
+    <button id="next" onclick="changeSlide(1)">
+        Next →
+    </button>
+
+    <button onclick="window.print()">
+        Print / PDF
+    </button>
+
+</div>
+
+
+<script>
+
+let currentSlide = 0;
+
+const slides = document.querySelectorAll(".slide");
+
+function showSlide(index) {
+
+    if (index < 0 || index >= slides.length) {
+        return;
+    }
+
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+
+    slides[index].classList.add("active");
+
+    currentSlide = index;
+
+    document.getElementById("counter").textContent =
+        (currentSlide + 1) + " / " + slides.length;
+
+    document.getElementById("progress").style.width =
+        ((currentSlide + 1) / slides.length * 100) + "%";
+
+    document.getElementById("previous").disabled =
+        currentSlide === 0;
+
+    document.getElementById("next").disabled =
+        currentSlide === slides.length - 1;
+}
+
+function changeSlide(direction) {
+
+    showSlide(currentSlide + direction);
+
+}
+
+// Keyboard navigation
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "ArrowRight" ||
+        event.key === "PageDown") {
+
+        changeSlide(1);
+
+    }
+
+    if (event.key === "ArrowLeft" ||
+        event.key === "PageUp") {
+
+        changeSlide(-1);
+
+    }
+
+    if (event.key === "Home") {
+        showSlide(0);
+    }
+
+    if (event.key === "End") {
+        showSlide(slides.length - 1);
+    }
+
+});
+
+// Start presentation
+
+showSlide(0);
+
+</script>
+
+</body>
+</html>
